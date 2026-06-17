@@ -1,0 +1,62 @@
+/* This program has been developed by students from the bachelor Computer Science at Utrecht
+ * University within the Software Project course.
+ * © Copyright Utrecht University (Department of Information and Computing Sciences)
+ */
+
+.expandable-truncated-text {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.expandable-truncated-text__content-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.expandable-truncated-text__content-wrap > * {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.expandable-truncated-text .btn {
+  position: static;
+  flex: 0 0 auto;
+  color: var(--accent-red);
+}
+
+.expandable-truncated-text__collapse-icon {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.expandable-truncated-text__full {
+  color: var(--navy);
+  font-size: inherit;
+  line-height: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.expandable-truncated-text__collapsed-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expandable-truncated-text__collapsed-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

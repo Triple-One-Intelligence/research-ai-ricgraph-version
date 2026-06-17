@@ -1,0 +1,590 @@
+/* This program has been developed by students from the bachelor Computer Science at Utrecht
+ * University within the Software Project course.
+ * © Copyright Utrecht University (Department of Information and Computing Sciences)
+ */
+
+/**
+ * RightPanel.css — Right panel ("Connections").
+ * Sources: RightPanel.tsx, CollapsibleCard.tsx.
+ * Sticky header: global filters (.right-panel-global-filter); year range first, more later.
+ * Per-section: sort toolbar + nested .right-panel-section-options for advanced filters.
+ */
+/* Content wrapper; scrolling is on .sliding-panel-content (see SlidingPanel.css). */
+.right-panel__body {
+  display: block;
+}
+
+.right-panel {
+  --rp-scroll-gutter: 0.65rem;
+  --right-panel-bg: var(--white);
+  --right-panel-border: var(--border);
+  --rp-accent: var(--navy);
+  --rp-card-bg: var(--white);
+  --rp-card-border: var(--border);
+  --rp-card-shadow: var(--shadow);
+  --rp-muted: var(--text-secondary);
+  --rp-link: var(--accent);
+  --rp-link-hover: var(--accent-dark);
+  background: var(--right-panel-bg);
+  border-left-color: var(--right-panel-border);
+}
+
+/* Sticky header + toolbar */
+.right-panel-sticky-top {
+  margin: 0 0 1rem;
+  padding: 0 0 0.75rem;
+  background: var(--right-panel-bg);
+}
+
+.right-panel-entity-header {
+  margin-bottom: 0.85rem;
+}
+
+.entity-type-pill {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+  border: 1px solid transparent;
+}
+
+.entity-type-pill--person {
+  background: var(--hover);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.entity-type-pill--organization {
+  background: var(--accent-yellow-light);
+  color: var(--accent-dark);
+  border-color: color-mix(in srgb, var(--accent-yellow) 40%, var(--border));
+}
+
+.right-panel-entity-name {
+  margin: 0 0 0.15rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rp-accent);
+  line-height: 1.32;
+  padding-bottom: 0.08rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.right-panel-subtitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--rp-muted);
+}
+
+/* Toolbar */
+.right-panel-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.right-panel-toolbar-input {
+  box-sizing: border-box;
+  width: 4.5rem;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.right-panel-toolbar-input::placeholder {
+  color: var(--text-muted);
+}
+
+.right-panel-toolbar-input:focus {
+  outline: none;
+  border-color: var(--accent-yellow);
+  box-shadow: 0 0 0 2px var(--accent-focus-ring);
+}
+
+.right-panel-toolbar-input--grow {
+  width: 100%;
+  max-width: 100%;
+}
+
+.right-panel-year-range-field {
+  width: 100%;
+}
+
+.right-panel-year-range-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.right-panel-year-range-inline {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.right-panel-year-range-inline > span {
+  flex-shrink: 0;
+}
+
+.right-panel-year-range-inline .right-panel-toolbar-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+
+/* Tucked under the year inputs; only shown while the publications fetch is in flight. */
+.right-panel-filter-loading-hint {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.right-panel-section-options {
+  margin: 0.35rem 0 0.5rem 0;
+}
+
+.right-panel-section-toolbar {
+  margin: 0 0 0.5rem 0;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.right-panel-section-toolbar:hover {
+  border-color: transparent;
+}
+
+.right-panel-section-toolbar:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Sticky header global filter: same disclosure component as section options, tighter bottom margin */
+.right-panel-section-options.right-panel-global-filter {
+  margin-bottom: 0;
+}
+
+.right-panel-section-options-summary {
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.right-panel-section-options-summary__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.right-panel-section-options-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--white);
+}
+
+.right-panel-section-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+/* Skeleton loading — same DOM/classes as real entries; shimmer on placeholders only */
+.connection-list--skeleton {
+  pointer-events: none;
+}
+
+.connection-item--skeleton {
+  pointer-events: none;
+  cursor: default;
+}
+
+.connection-item--skeleton:hover,
+.connection-item--skeleton.clickable:hover {
+  background: transparent;
+}
+
+.connection-skeleton-fill {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--border-light) 0%,
+    var(--hover) 50%,
+    var(--border-light) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Names are usually one line; only publication titles reserve two lines */
+.connection-item--skeleton.person .expandable-truncated-text__collapsed-2.connection-skeleton-fill,
+.connection-item--skeleton.organization .expandable-truncated-text__collapsed-2.connection-skeleton-fill {
+  min-height: 1lh;
+  max-height: 1lh;
+  overflow: hidden;
+}
+
+.connection-item--skeleton .publication-title.expandable-truncated-text__collapsed-2.connection-skeleton-fill {
+  min-height: 2lh;
+  overflow: hidden;
+}
+
+.connection-item--skeleton .publication-meta.connection-skeleton-fill {
+  display: inline-block;
+  min-height: 1lh;
+  vertical-align: top;
+}
+
+.connection-item--skeleton .version-doi.connection-skeleton-fill {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 1lh;
+  text-decoration: none;
+}
+
+.connection-item--skeleton .btn.btn--icon.connection-skeleton-fill {
+  border: none;
+  box-shadow: none;
+}
+
+/* Error + retry */
+.right-panel-error {
+  padding: 1rem;
+  background: var(--error-light);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius);
+  color: var(--error-text);
+  font-size: 0.9rem;
+  box-shadow: var(--rp-card-shadow);
+}
+
+.right-panel-error p {
+  margin: 0 0 0.25rem 0;
+}
+
+.right-panel-error-detail {
+  font-size: 0.8rem;
+  color: var(--error);
+  margin-bottom: 0.75rem !important;
+}
+
+/* Person info card */
+.person-info-card {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--rp-card-border);
+  border-radius: var(--radius);
+  background: var(--rp-card-bg);
+  box-shadow: var(--rp-card-shadow);
+}
+
+.person-info-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.person-info-row + .person-info-row {
+  border-top: 1px solid var(--rp-card-border);
+  margin-top: 0.2rem;
+  padding-top: 0.4rem;
+}
+
+.person-info-label {
+  flex-shrink: 0;
+  width: 6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rp-muted);
+  line-height: 1.5;
+}
+
+.person-info-value {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--rp-accent);
+  line-height: 1.5;
+  word-break: break-word;
+  margin: 0;
+}
+
+.person-info-link {
+  color: var(--rp-link);
+  text-decoration: none;
+}
+
+.person-info-link:hover {
+  color: var(--rp-link-hover);
+  text-decoration: underline;
+}
+
+/* Collapsible card */
+.collapsible-card {
+  margin-bottom: 0.75rem;
+}
+
+.collapsible-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  user-select: none;
+}
+
+.collapsible-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.collapsible-card-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.collapsible-card-count {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.collapsible-card-body {
+  padding: 0.25rem 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.collapsible-card-empty {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.82rem;
+  color: var(--rp-muted);
+  font-style: italic;
+}
+
+.collapsible-card-empty--filter {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+/* Connection list */
+.connection-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.connection-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  border-top: 1px solid var(--border-light);
+}
+
+.connection-item.clickable {
+  cursor: pointer;
+}
+
+.connection-item.clickable:hover {
+  background: var(--hover);
+}
+
+.connection-item.clickable:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: -1px;
+}
+
+/* Keep text containers shrinkable inside flex rows so long titles ellipsize instead of forcing overflow */
+.connection-item > span:not(.entity-type-badge) {
+  min-width: 0;
+}
+
+.connection-item:first-child {
+  border-top: none;
+}
+
+.right-panel .entity-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Publication items */
+.connection-item.publication {
+  align-items: flex-start;
+}
+
+.publication-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+}
+
+.publication-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rp-accent);
+  line-height: 1.35;
+}
+
+.publication-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* DOI row */
+.doi-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.doi-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.doi-actions .btn {
+  color: var(--rp-muted);
+}
+
+.doi-actions .btn:hover:not(:disabled) {
+  color: var(--accent-yellow-dark);
+}
+
+.doi-copied {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+/* Versions card */
+.versions-card {
+  margin-top: 0.35rem;
+}
+
+.versions-card-header {
+  font-size: 0.68rem;
+  font-weight: 600;
+  min-height: 2rem;
+  padding: 0.3rem 0.5rem;
+}
+
+.versions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--white);
+}
+
+.version-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.version-item .doi-row {
+  margin-top: 0;
+}
+
+/* DOI text link */
+.version-doi {
+  font-size: 0.72rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Segoe UI Mono', monospace;
+  color: var(--rp-link);
+  text-decoration: none;
+  word-break: break-all;
+  flex: 1;
+  min-width: 0;
+}
+
+.version-doi:hover {
+  color: var(--rp-link-hover);
+  text-decoration: underline;
+}
+
+/* Load more control */
+.load-more-row {
+  padding: 0.25rem 0.75rem 0.5rem 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .right-panel {
+    --rp-scroll-gutter: 0.5rem;
+  }
+
+  .sliding-panel-content > .right-panel {
+    padding: 1rem;
+    padding-inline-end: calc(1rem + var(--rp-scroll-gutter, 0.5rem));
+  }
+}
+

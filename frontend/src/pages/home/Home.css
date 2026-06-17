@@ -1,0 +1,57 @@
+/* This program has been developed by students from the bachelor Computer Science at Utrecht
+ * University within the Software Project course.
+ * © Copyright Utrecht University (Department of Information and Computing Sciences)
+ */
+
+/* home container - full height layout */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Main content — three-column grid with gutters (decorative side columns + center) */
+.home-main {
+  display: grid;
+  grid-template-columns: 380px 8px 1fr 8px 360px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Homepage search layout — centers the search card in the middle column */
+.home-main--centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.home-search-wrapper {
+  width: min(620px, 100%);
+  max-width: 620px;
+}
+
+@media (max-width: 1024px) {
+  .home-main {
+    grid-template-columns: 320px 8px 1fr 8px 300px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Responsive: stack to a single column; lift the centered search slightly on phones */
+  .home-main {
+    grid-template-columns: 1fr;
+  }
+
+  .home-main--centered {
+    padding: 1rem;
+    align-items: flex-start;
+    padding-top: 3rem;
+  }
+
+}
